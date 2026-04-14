@@ -1,0 +1,254 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --color-primary: #1E3A5F;
+  --color-primary-dark: #152A45;
+  --color-primary-light: #2A4A73;
+  --color-surface: #FAFBFC;
+  --color-surface-dark: #F1F5F9;
+  --color-accent: #D97706;
+  --color-accent-light: #F59E0B;
+  --color-charcoal: #0F172A;
+  --color-charcoal-soft: #1E293B;
+  --color-muted: #64748B;
+  --color-muted-light: #94A3B8;
+  --color-border: #E2E8F0;
+  --color-border-dark: #CBD5E1;
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-sans: 'Inter', system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-surface);
+  color: var(--color-charcoal);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Credential Badge Effect */
+.credential-shield {
+  background: linear-gradient(145deg, #ffffff 0%, #f8fafc 40%, #f1f5f9 100%);
+  box-shadow:
+    0 1px 0 rgba(255,255,255,0.9) inset,
+    0 -1px 0 rgba(0,0,0,0.03) inset,
+    0 2px 8px rgba(30, 58, 95, 0.06),
+    0 1px 3px rgba(0,0,0,0.03);
+  border: 1px solid rgba(30, 58, 95, 0.1);
+  position: relative;
+  overflow: hidden;
+}
+
+.credential-shield::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -60%;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.6), transparent);
+  transform: skewX(-20deg);
+  pointer-events: none;
+}
+
+.credential-shield:hover::before {
+  animation: shimmer 0.6s ease forwards;
+}
+
+@keyframes shimmer {
+  0% { left: -60%; }
+  100% { left: 140%; }
+}
+
+/* Metallic badge ring */
+.badge-ring {
+  background: conic-gradient(
+    from 0deg,
+    #94a3b8,
+    #cbd5e1,
+    #64748b,
+    #e2e8f0,
+    #94a3b8
+  );
+}
+
+/* Stat counter fade */
+.stat-number {
+  font-family: var(--font-display);
+  font-feature-settings: 'tnum' 1;
+}
+
+/* Comparison table styles */
+.compare-row-highlight {
+  background: linear-gradient(90deg, rgba(30,58,95,0.03) 0%, rgba(30,58,95,0.06) 50%, rgba(30,58,95,0.03) 100%);
+}
+
+.compare-check {
+  color: var(--color-primary);
+}
+
+.compare-cross {
+  color: #94a3b8;
+}
+
+/* Testimonial card */
+.testimonial-card {
+  background: #ffffff;
+  border: 1px solid rgba(30, 58, 95, 0.08);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04), 0 1px 2px rgba(0,0,0,0.02);
+  transition: box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.testimonial-card:hover {
+  box-shadow: 0 10px 40px rgba(30, 58, 95, 0.1), 0 4px 12px rgba(0,0,0,0.04);
+  transform: translateY(-3px);
+}
+
+/* Condition tag */
+.condition-tag {
+  background: rgba(30, 58, 95, 0.06);
+  color: var(--color-primary);
+  border: 1px solid rgba(30, 58, 95, 0.12);
+}
+
+/* Star rating */
+.star-filled {
+  color: var(--color-accent);
+}
+
+/* Section divider */
+.section-rule {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(30,58,95,0.15), transparent);
+}
+
+/* Scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+.reveal-delay-5 { transition-delay: 0.5s; }
+.reveal-delay-6 { transition-delay: 0.6s; }
+
+/* Download form */
+.guide-form input {
+  background: #ffffff;
+  border: 1px solid rgba(30, 58, 95, 0.15);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.guide-form input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(30, 58, 95, 0.08);
+}
+
+/* Comparison table sticky header */
+.compare-sticky {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  backdrop-filter: blur(8px);
+}
+
+/* Rating badge accent glow */
+.rating-badge {
+  background: linear-gradient(135deg, var(--color-accent) 0%, #B45309 100%);
+  box-shadow: 0 4px 12px rgba(217, 119, 6, 0.25);
+}
+
+/* Subtle texture overlay */
+.subtle-texture {
+  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%231E3A5F' fill-opacity='0.015'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Display font utility */
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Smooth number transition */
+@keyframes countUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.count-animate {
+  animation: countUp 0.4s ease forwards;
+}
+
+/* CTA button */
+.btn-primary {
+  background: var(--color-primary);
+  color: #ffffff;
+  transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+  box-shadow: 0 3px 12px rgba(30, 58, 95, 0.2);
+}
+
+.btn-primary:hover {
+  background: var(--color-primary-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(30, 58, 95, 0.3);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-ghost {
+  color: var(--color-primary);
+  border: 1.5px solid rgba(30, 58, 95, 0.25);
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.btn-ghost:hover {
+  border-color: var(--color-primary);
+  background: rgba(30, 58, 95, 0.04);
+}
+
+/* Accent line */
+.accent-line {
+  width: 32px;
+  height: 2px;
+  background: var(--color-accent);
+  border-radius: 1px;
+}
+
+/* Noise grain texture */
+.grain-overlay {
+  position: relative;
+}
+
+.grain-overlay::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  opacity: 0.4;
+}
